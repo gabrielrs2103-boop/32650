@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32650</title>
+
+<style>
+body{
+    background:#000;
+    color:white;
+    font-family:Georgia, serif;
+    text-align:center;
+    margin:0;
+    padding:30px 15px;
+}
+
+.numero{
+    font-size:clamp(60px,10vw,120px);
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,.15);
+}
+
+img{
+    width:100%;
+    max-width:420px;
+    border:1px solid #222;
+    box-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+.frase{
+    margin:25px 0;
+    color:#ccc;
+    font-size:18px;
+}
+
+input{
+    width:90%;
+    max-width:300px;
+    padding:12px;
+    background:#050505;
+    border:1px solid #333;
+    color:white;
+    text-align:center;
+}
+
+button{
+    display:block;
+    width:90%;
+    max-width:300px;
+    margin:15px auto;
+    padding:12px;
+    background:#111;
+    color:white;
+    border:1px solid #444;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#191919;
+}
+
+#erro{
+    color:#a50000;
+    margin-top:10px;
+    display:none;
+}
+
+#fragmento{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+footer{
+    margin-top:40px;
+    color:rgba(255,255,255,.08);
+    letter-spacing:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+
+    <h1 class="numero">32650</h1>
+
+    <img src="https://i.pinimg.com/736x/ef/2a/14/ef2a144246cfffdea9018e137e72cbb1.jpg">
+
+    <p class="frase">
+        Alguns nomes deveriam permanecer enterrados.
+    </p>
+
+    <input
+    type="password"
+    id="senha"
+    placeholder="Digite a senha">
+
+    <button onclick="acessar()">
+        ACESSAR
+    </button>
+
+    <div id="erro">
+        Acesso Negado.
+    </div>
+
+    <footer>
+        23:30
+    </footer>
+
+</div>
+
+<div id="fragmento"></div>
+
+<script>
+function acessar(){
+
+    let senha =
+    document.getElementById("senha").value.trim();
+
+    if(senha.toUpperCase() === "DESCONJURADO"){
+
+        document.getElementById("login").style.display = "none";
+
+        const fragmento =
+        document.getElementById("fragmento");
+
+        fragmento.style.display = "flex";
+
+        fragmento.innerHTML = `
+            <h1 style="
+                font-size:42px;
+                letter-spacing:6px;
+                margin-bottom:20px;
+            ">
+                FRAGMENTO RECUPERADO
+            </h1>
+
+            <p style="
+                color:#bdbdbd;
+                font-size:18px;
+                margin-bottom:40px;
+            ">
+                A VERDADE PERMANECE.
+            </p>
+
+            <div style="
+                padding:15px 25px;
+                border:1px solid #333;
+                background:#050505;
+                font-family:monospace;
+                font-size:18px;
+            ">
+                discord.gg/gyqm6QBzs
+            </div>
+
+            <p style="
+                margin-top:15px;
+                color:#666;
+                font-size:12px;
+            ">
+                Copie o endereço acima.
+            </p>
+        `;
+
+    }else{
+
+        document.getElementById("erro").style.display = "block";
+
+    }
+}
+</script>
+
+</body>
+</html>
